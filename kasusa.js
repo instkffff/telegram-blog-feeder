@@ -36,7 +36,7 @@ async function sendArticle(unsend) {
         await bot.telegram.sendMessage(channelId, message, { parse_mode: 'Markdown' });
 
         console.log(`Sent article: ${article.TITLE}`);
-        
+
         setSend(article.ID);
         } catch (error) {
             console.error(`Error sending article: ${article.title}`, error);
@@ -45,6 +45,10 @@ async function sendArticle(unsend) {
         await new Promise(resolve => setTimeout(resolve, 5000));
     }
 }
+
+let statUnsend = sendList()
+
+sendArticle(statUnsend)
 
 setInterval(() => {
     fetch()
