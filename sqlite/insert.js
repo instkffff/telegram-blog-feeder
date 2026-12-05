@@ -12,4 +12,6 @@ function setSend(id) {
     db.prepare('UPDATE articleList SET SEND = 1 WHERE id = ?').run(id);
 }
 
+setSend(1);
+
 export { insert, setSend };

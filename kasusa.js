@@ -15,7 +15,7 @@ const bot = new Telegraf(process.env.BOT_TOKEN);
 const channelId = process.env.CHANNEL_ID;
 
 const markdown = (TITLE, URL, TIME) => {
-  return `
+    return `
 *${TITLE}*
 *${TIME}*}
 [Article Link](${URL})
@@ -35,11 +35,11 @@ async function sendArticle(unsend) {
         const message = markdown(TITLE, URL, TIME);
 
         try {
-        await bot.telegram.sendMessage(channelId, message, { parse_mode: 'Markdown' });
+            await bot.telegram.sendMessage(channelId, message, { parse_mode: 'Markdown' });
 
-        console.log(`Sent article: ${article.TITLE}`);
+            console.log(`Sent article: ${article.TITLE}`);
 
-        setSend(article.ID);
+            setSend(article.ID);
         } catch (error) {
             console.error(`Error sending article: ${article.title}`, error);
         }
