@@ -18,6 +18,7 @@ const markdown = (TITLE, URL, TIME) => {
     return `
 *${TITLE}*
 *${TIME}*
+============================
 [Article Link](${URL})
 `;
 };
