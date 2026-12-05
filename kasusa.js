@@ -25,7 +25,6 @@ const markdown = (TITLE, URL, TIME) => {
 async function sendArticle(unsend) {
     for (let i = 0; i < unsend.length; i++) {
         const article = unsend[i]
-        await bot.telegram.sendMessage(process.env.CHANNEL_ID, markdown(article));
 
         const TITLE = article.TITLE;
 
