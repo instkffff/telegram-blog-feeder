@@ -5,6 +5,7 @@ import { Telegraf } from "telegraf";
 import dotenv from 'dotenv';
 
 import { setSend } from './sqlite/insert.js'
+import { getTelegramUrl } from './lib/url.js'
 
 dotenv.config({ path: './config.env' });
 
@@ -21,7 +22,6 @@ const markdown = (TITLE, URL, TIME) => {
 `;
 };
 
-
 async function sendArticle(unsend) {
     for (let i = 0; i < unsend.length; i++) {
         const article = unsend[i]
@@ -29,7 +29,7 @@ async function sendArticle(unsend) {
 
         const TITLE = article.TITLE;
 
-        const URL = article.URL;
+        const URL = getTelegramUrl(article.URL);
 
         const TIME = article.TIME;
 
