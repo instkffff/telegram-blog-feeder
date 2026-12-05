@@ -4,7 +4,7 @@ import { sendList } from './lib/send.js'
 import { Telegraf } from "telegraf";
 import dotenv from 'dotenv';
 
-import { setSend } from '../sqlite/insert.js'
+import { setSend } from './sqlite/insert.js'
 
 dotenv.config({ path: './config.env' });
 
