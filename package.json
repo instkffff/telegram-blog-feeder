@@ -22,6 +22,8 @@
     "lib": "lib"
   },
   "scripts": {
+    "dbinit": "node sqlite/init.js",
+    "default": "node tool/defaultArticleList.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
