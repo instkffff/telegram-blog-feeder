@@ -13,9 +13,10 @@ const bot = new Telegraf(process.env.BOT_TOKEN);
 
 const channelId = process.env.CHANNEL_ID;
 
-const markdown = (TITLE, URL) => {
+const markdown = (TITLE, URL, TIME) => {
   return `
 *${TITLE}*
+*${TIME}*}
 [Article Link](${URL})
 `;
 };
@@ -30,7 +31,9 @@ async function sendArticle(unsend) {
 
         const URL = article.URL;
 
-        const message = markdown(TITLE, URL);
+        const TIME = article.TIME;
+
+        const message = markdown(TITLE, URL, TIME);
 
         try {
         await bot.telegram.sendMessage(channelId, message, { parse_mode: 'Markdown' });
