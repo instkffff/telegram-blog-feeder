@@ -17,7 +17,7 @@ const channelId = process.env.CHANNEL_ID;
 const markdown = (TITLE, URL, TIME) => {
     return `
 *${TITLE}*
-*${TIME}*}
+*${TIME}*
 [Article Link](${URL})
 `;
 };
